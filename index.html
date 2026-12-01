@@ -10,7 +10,976 @@
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
 
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-  <link rel="stylesheet" href="sweet_tooth (2).css">
+
+  <style>
+    /* BASIC SETTINGS */
+    *{box-sizing:border-box}
+
+    :root{
+      --brown:#1b0e0a;
+      --brown2:#3a2118;
+      --caramel:#c18a52;
+      --cream:#e5cfb8;
+      --paper:#d8c0a8;
+      --muted:#79675b;
+      --line:#b99b7e;
+    }
+
+    body{
+      margin:0;
+      background:var(--paper);
+      color:#21120d;
+      font-family:"DM Sans",sans-serif;
+    }
+
+    button,input,select,textarea{font:inherit}
+    a{text-decoration:none;color:inherit}
+
+    /* NAVIGATION */
+    .announcement{
+      text-align:center;
+      background:#1d100c;
+      color:#f6e8d8;
+      padding:9px 12px;
+      font-size:11px;
+      letter-spacing:.16em;
+      text-transform:uppercase;
+    }
+
+    .shop-nav{
+      background:rgba(226,207,185,.98);
+      border-bottom:1px solid var(--line);
+      padding:15px 0;
+      box-shadow:0 7px 24px #24140f0b;
+    }
+
+    .brand{
+      font-family:"Playfair Display",serif;
+      font-size:29px;
+      font-weight:700;
+      letter-spacing:-1.5px;
+      color:#24140f!important;
+    }
+
+    .brand span{color:#b8793f}
+
+    .nav-link{
+      font-size:13px;
+      font-weight:600;
+      color:var(--brown2)!important;
+      margin:0 10px;
+    }
+
+    .nav-link:hover,.text-link:hover{color:#a85f2c!important}
+
+    .nav-actions{
+      display:flex;
+      align-items:center;
+      gap:15px;
+    }
+
+    .icon-btn{
+      border:0;
+      background:none;
+      color:var(--brown);
+      font-size:22px;
+    }
+
+    .icon-btn span{font-size:10px}
+
+    .cart-nav{
+      background:var(--brown);
+      border:0;
+      color:white;
+      border-radius:30px;
+      padding:10px 17px;
+      font-size:12px;
+    }
+
+    .cart-nav span{
+      background:#fff;
+      color:var(--brown);
+      border-radius:50%;
+      padding:2px 6px;
+      margin-left:6px;
+    }
+
+    /* BUTTONS AND TEXT */
+    .eyebrow{
+      font-size:10px;
+      letter-spacing:.2em;
+      font-weight:700;
+      color:#a76032;
+      margin-bottom:14px;
+    }
+
+    .btn-chocolate{
+      background:var(--brown);
+      color:#fff;
+      border:1px solid var(--brown);
+      border-radius:3px;
+      padding:13px 22px;
+      font-size:12px;
+    }
+
+    .btn-chocolate:hover,.cart-nav:hover{
+      background:#a85f2c;
+      border-color:#a85f2c;
+      color:#fff;
+    }
+
+    .btn-outline-chocolate{
+      border:1px solid #9b765a;
+      color:#382016;
+      border-radius:3px;
+      padding:13px 22px;
+      font-size:12px;
+    }
+
+    .btn-outline-chocolate:hover{background:#ead8c4}
+
+    .text-link{
+      background:none;
+      border:0;
+      color:var(--brown2);
+      font-size:12px;
+      text-decoration:underline;
+      text-underline-offset:4px;
+    }
+
+    .muted{
+      color:#725f53;
+      font-size:12px;
+      line-height:1.7;
+    }
+
+    /* HOMEPAGE */
+    .hero-wrap{
+      display:grid;
+      grid-template-columns:1fr 1.05fr;
+      gap:55px;
+      align-items:center;
+      padding-top:64px;
+      padding-bottom:76px;
+    }
+
+    .hero-copy h1,.page-header h1,.confirmation h1{
+      font-family:"Playfair Display",serif;
+      font-size:clamp(48px,6vw,78px);
+      line-height:1.04;
+      letter-spacing:-2px;
+      margin:0 0 22px;
+      color:#21120e;
+    }
+
+    .hero-copy h1 em,.page-header h1 em{color:#a96536}
+
+    .hero-text{
+      max-width:440px;
+      color:#725f53;
+      line-height:1.8;
+      font-size:15px;
+      margin-bottom:28px;
+    }
+
+    .hero-note{
+      margin-top:35px;
+      color:var(--muted);
+      font-size:11px;
+    }
+
+    .hero-image{
+      height:480px;
+      position:relative;
+    }
+
+    .hero-image img{
+      width:100%;
+      height:100%;
+      object-fit:cover;
+      border-radius:3px;
+      box-shadow:18px 18px 0 #dfc7ad;
+    }
+
+    .floating-tag{
+      position:absolute;
+      bottom:24px;
+      left:-24px;
+      background:#25150f;
+      color:#fff0df;
+      padding:16px 22px;
+      box-shadow:0 14px 34px #160b0870;
+      font-family:"Playfair Display",serif;
+    }
+
+    .floating-tag small{
+      font-family:"DM Sans",sans-serif;
+      color:#e4cdb8;
+      font-size:10px;
+    }
+
+    .offer-pill{
+      display:inline-block;
+      margin-top:20px;
+      padding:10px 15px;
+      border-radius:30px;
+      background:#ead8c4;
+      color:#4b2c1e;
+      font-size:11px;
+      font-weight:700;
+    }
+
+    .section-space{padding-top:68px;padding-bottom:76px}
+
+    .section-heading{
+      display:flex;
+      align-items:end;
+      justify-content:space-between;
+      margin-bottom:27px;
+    }
+
+    .section-heading h2,.story-layout h2,.contact-layout h2{
+      font-family:"Playfair Display",serif;
+      font-size:38px;
+      margin:0;
+    }
+
+    .category-grid{
+      display:grid;
+      grid-template-columns:repeat(4,1fr);
+      gap:15px;
+    }
+
+    .category-tile{
+      border:0;
+      background:var(--cream);
+      padding:0;
+      text-align:left;
+      position:relative;
+      overflow:hidden;
+      min-height:190px;
+      cursor:pointer;
+      border-radius:8px;
+    }
+
+    .category-tile img{
+      width:100%;
+      height:190px;
+      object-fit:cover;
+      transition:transform .5s;
+    }
+
+    .category-tile:hover img{transform:scale(1.06)}
+
+    .category-tile span{
+      position:absolute;
+      bottom:0;
+      left:0;
+      right:0;
+      padding:35px 15px 14px;
+      color:#fff;
+      font-family:"Playfair Display",serif;
+      font-size:20px;
+      background:linear-gradient(transparent,#1c0f0bdc);
+    }
+
+    /* FEATURED SECTION */
+    .featured-band{
+      background:#24140f;
+      color:#fff;
+    }
+
+    .featured-inner{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:60px;
+      align-items:center;
+      padding-top:60px;
+      padding-bottom:60px;
+    }
+
+    .featured-inner h2{
+      font:500 48px/1.08 "Playfair Display",serif;
+      margin-bottom:18px;
+    }
+
+    .featured-inner p:not(.eyebrow){
+      color:#dfd0c3;
+      max-width:390px;
+      line-height:1.8;
+      font-size:13px;
+      margin-bottom:24px;
+    }
+
+    .eyebrow.light{color:#d5a579}
+
+    .featured-inner img{
+      width:100%;
+      height:330px;
+      object-fit:cover;
+    }
+
+    .btn-light-chocolate{
+      background:#f7eee3;
+      color:var(--brown);
+      border-radius:3px;
+      padding:12px 20px;
+      font-size:12px;
+    }
+
+    .btn-light-chocolate:hover{background:#d5a579;color:var(--brown)}
+
+    /* PRODUCT CARDS */
+    .product-card{
+      height:100%;
+      position:relative;
+      background:#f8efe5;
+      border:1px solid #e2d1bf;
+      border-radius:8px;
+      overflow:hidden;
+      box-shadow:0 8px 22px #321b100b;
+      transition:.25s;
+    }
+
+    .product-card:hover{
+      transform:translateY(-6px);
+      box-shadow:0 18px 35px #321b1020;
+    }
+
+    .product-image-wrap{
+      position:relative;
+      overflow:hidden;
+      height:255px;
+      background:#e8d8c7;
+    }
+
+    .product-image-wrap img{
+      width:100%;
+      height:100%;
+      object-fit:cover;
+      transition:transform .45s;
+    }
+
+    .product-card:hover .product-image-wrap img{transform:scale(1.05)}
+
+    .wish-btn{
+      position:absolute;
+      right:12px;
+      top:12px;
+      background:#fffdf0ef;
+      border:0;
+      border-radius:50%;
+      width:34px;
+      height:34px;
+      font-size:19px;
+      box-shadow:0 3px 12px #24140f22;
+    }
+
+    .product-info{padding:17px}
+
+    .product-category{
+      font-size:9px;
+      text-transform:uppercase;
+      letter-spacing:.15em;
+      color:#a76032;
+    }
+
+    .product-info h3{
+      font:600 19px "Playfair Display",serif;
+      color:#26150f;
+      margin:6px 0;
+    }
+
+    .product-description{
+      font-size:11px;
+      color:var(--muted);
+      min-height:34px;
+    }
+
+    .rating{font-size:11px;color:#a56c38}
+
+    .product-bottom{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      margin-top:12px;
+    }
+
+    .product-price{
+      font-weight:700;
+      font-size:15px;
+      color:#25140f;
+    }
+
+    .add-btn{
+      border:1px solid #2b1811;
+      background:#2b1811;
+      color:#fff;
+      border-radius:20px;
+      padding:8px 12px;
+      font-size:10px;
+      text-transform:uppercase;
+    }
+
+    .add-btn:hover{background:#a85f2c;border-color:#a85f2c}
+
+    /* PAGE SECTIONS */
+    .page{display:none;min-height:55vh}
+    .page.active{display:block;animation:pageReveal .38s ease both}
+
+    @keyframes pageReveal{
+      from{opacity:0;transform:translateY(9px)}
+      to{opacity:1;transform:translateY(0)}
+    }
+
+    .page-header{
+      text-align:center;
+      padding-top:76px;
+      padding-bottom:48px;
+    }
+
+    .page-header h1{font-size:58px;margin-bottom:12px}
+    .page-header p:last-child{color:#725f53;font-size:13px}
+
+    /* SHOP FILTERS */
+    .offers-strip{
+      display:flex;
+      flex-wrap:wrap;
+      align-items:center;
+      justify-content:center;
+      gap:12px;
+      padding:14px 18px;
+      margin-bottom:24px;
+      background:#2a1710;
+      color:#fff0df;
+      border-radius:9px;
+      font-size:11px;
+    }
+
+    .offers-strip strong{
+      color:#e8b77e;
+      font-family:"Playfair Display",serif;
+      font-size:16px;
+      margin-right:8px;
+    }
+
+    .offers-strip span{
+      padding:6px 10px;
+      border:1px solid #79553e;
+      border-radius:20px;
+    }
+
+    .shop-toolbar{
+      display:grid;
+      grid-template-columns:2fr 1fr 1fr 1fr;
+      gap:12px;
+      align-items:stretch;
+    }
+
+    .search-wrap{display:flex;gap:8px;min-width:0}
+    .search-wrap .search-box{flex:1;min-width:0}
+    .search-button{white-space:nowrap;padding:10px 20px}
+
+    .form-control,.form-select{
+      border:1px solid #d7c2ac;
+      border-radius:2px;
+      padding:12px;
+      color:var(--brown);
+      font-size:12px;
+      background:#fffaf4;
+    }
+
+    .form-control:focus,.form-select:focus{
+      border-color:#a96536;
+      box-shadow:0 0 0 .2rem #a9653625;
+    }
+
+    .shop-toolbar .form-select{
+      appearance:none;
+      background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%233a2118' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+      background-repeat:no-repeat;
+      background-position:right 13px center;
+      background-size:14px;
+      padding-right:38px;
+      cursor:pointer;
+    }
+
+    .results-line{
+      font-size:11px;
+      color:var(--muted);
+      margin:22px 0;
+    }
+
+    /* CUSTOM BOX BUILDER */
+    .builder-layout{
+      display:grid;
+      grid-template-columns:1.6fr .8fr;
+      gap:45px;
+      align-items:start;
+    }
+
+    .subheading{font:600 25px "Playfair Display",serif}
+
+    .size-options{
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:12px;
+      margin-top:20px;
+    }
+
+    .size-option{
+      display:flex;
+      flex-direction:column;
+      gap:6px;
+      text-align:left;
+      padding:18px;
+      background:#f8efe5;
+      border:1px solid var(--line);
+      color:var(--brown);
+      border-radius:9px;
+    }
+
+    .size-option.selected{
+      border:1.5px solid var(--caramel);
+      background:#ead9c6;
+    }
+
+    .size-option strong{font:18px "Playfair Display",serif}
+    .size-option span{font-size:11px;color:var(--muted)}
+    .size-option b{font-size:13px;margin-top:5px}
+
+    .builder-products{
+      display:grid;
+      grid-template-columns:repeat(2,1fr);
+      gap:12px;
+      margin-top:18px;
+    }
+
+    .builder-item{
+      display:flex;
+      align-items:center;
+      gap:12px;
+      padding:10px;
+      border:1px solid var(--line);
+      background:#f8efe5;
+      border-radius:8px;
+    }
+
+    .builder-item img{width:66px;height:66px;object-fit:cover}
+    .builder-item strong{font:600 15px "Playfair Display",serif;display:block}
+    .builder-item small{font-size:10px;color:var(--muted)}
+
+    .qty-controls{
+      margin-left:auto;
+      display:flex;
+      align-items:center;
+      gap:9px;
+    }
+
+    .qty-controls button{
+      width:25px;
+      height:25px;
+      border:1px solid var(--line);
+      background:#fff;
+    }
+
+    .box-summary,.order-card,.cart-total-card{
+      background:#e2c9ad;
+      padding:25px;
+      border-radius:10px;
+    }
+
+    .box-summary{position:sticky;top:110px}
+    .box-summary h3,.order-card h3{font:600 25px "Playfair Display",serif}
+
+    .progress{height:5px;background:#e6dbcf}
+    .progress-bar{background:var(--caramel)}
+    .box-selection{min-height:110px;padding:14px 0;color:var(--muted);font-size:12px}
+
+    .summary-total{
+      border-top:1px solid var(--line);
+      padding-top:16px;
+      display:flex;
+      justify-content:space-between;
+      font-size:13px;
+    }
+
+    .summary-total strong{font-size:17px}
+
+    /* CART */
+    .cart-row{
+      display:grid;
+      grid-template-columns:90px 1fr auto auto;
+      gap:18px;
+      align-items:center;
+      padding:17px 0;
+      border-bottom:1px solid var(--line);
+    }
+
+    .cart-row img{width:90px;height:85px;object-fit:cover}
+
+    .cart-row h4{
+      font:600 18px "Playfair Display",serif;
+      margin:0 0 5px;
+    }
+
+    .cart-row p{font-size:11px;color:var(--muted);margin:0}
+    .cart-row .line-price{font-weight:700;font-size:13px}
+
+    .cart-actions{display:flex;gap:7px;align-items:center}
+
+    .cart-actions button{
+      background:#fff;
+      border:1px solid var(--line);
+      width:27px;
+      height:27px;
+    }
+
+    .remove-btn{border:0!important;color:#a45b45}
+
+    .cart-layout{
+      display:grid;
+      grid-template-columns:1.5fr .7fr;
+      gap:35px;
+    }
+
+    .cart-total-card{height:max-content}
+
+    .empty-state{
+      text-align:center;
+      padding:60px 15px;
+      background:var(--cream);
+    }
+
+    .empty-state h3{font:26px "Playfair Display",serif}
+
+    /* CHECKOUT */
+    .checkout-steps{
+      display:flex;
+      justify-content:space-between;
+      border-bottom:1px solid var(--line);
+      padding-bottom:15px;
+      margin-bottom:25px;
+      gap:10px;
+    }
+
+    .checkout-steps span{font-size:11px;color:#a99b90}
+    .checkout-steps .current{color:var(--caramel);font-weight:700}
+
+    .checkout-layout{
+      display:grid;
+      grid-template-columns:1.4fr .7fr;
+      gap:30px;
+      align-items:start;
+    }
+
+    .checkout-card,.form-card{
+      padding:26px;
+      background:#f8efe5;
+      border:1px solid var(--line);
+      border-radius:9px;
+    }
+
+    .checkout-card h3{
+      font:600 24px "Playfair Display",serif;
+      margin-bottom:20px;
+    }
+
+    .field-grid{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:15px;
+    }
+
+    .field-grid label,.form-card label{
+      display:block;
+      font-size:11px;
+      color:var(--brown2);
+      margin-bottom:14px;
+    }
+
+    .field-grid label.full{grid-column:1/-1}
+
+    .field-grid input,.field-grid textarea,.field-grid select{
+      display:block;
+      width:100%;
+      margin-top:7px;
+    }
+
+    .choice-card{
+      border:1px solid var(--line);
+      background:#fffaf4;
+      border-radius:6px;
+      padding:13px;
+      margin-bottom:10px;
+      font-size:12px;
+      display:block;
+      cursor:pointer;
+    }
+
+    .choice-card input{margin-right:8px}
+
+    .checkout-buttons{
+      display:flex;
+      justify-content:space-between;
+      margin-top:25px;
+    }
+
+    .order-card{border:0}
+    .order-line{
+      display:flex;
+      justify-content:space-between;
+      gap:10px;
+      font-size:11px;
+      padding:9px 0;
+      border-bottom:1px solid var(--line);
+    }
+
+    .automatic-offer{
+      display:flex;
+      flex-direction:column;
+      gap:5px;
+      margin:16px 0;
+      padding:13px;
+      background:#2a1710;
+      color:#fff0df;
+      border-radius:8px;
+      font-size:11px;
+    }
+
+    .automatic-offer strong{color:#f0bd83}
+    .automatic-offer small{color:#e0c9b5;line-height:1.5}
+
+    /* CONFIRMATION, ABOUT AND CONTACT */
+    .confirmation{
+      text-align:center;
+      padding:85px 15px 100px;
+      max-width:700px;
+    }
+
+    .confirmation h1{font-size:54px}
+
+    .success-mark{
+      width:60px;
+      height:60px;
+      border-radius:50%;
+      display:grid;
+      place-items:center;
+      margin:0 auto 25px;
+      background:#e8eee3;
+      color:#55764c;
+      font-size:30px;
+    }
+
+    .confirmation-card{
+      background:var(--cream);
+      padding:22px;
+      margin:30px 0;
+      text-align:left;
+      font-size:12px;
+      line-height:2;
+    }
+
+    .story-layout{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:60px;
+      align-items:center;
+    }
+
+    .story-layout img{width:100%;height:430px;object-fit:cover}
+
+    .story-layout p:not(.eyebrow){
+      font-size:13px;
+      line-height:1.9;
+      color:var(--muted);
+    }
+
+    .contact-layout{
+      display:grid;
+      grid-template-columns:.8fr 1.2fr;
+      gap:70px;
+      max-width:950px;
+    }
+
+    .form-card .form-control{margin-top:7px;background:#fff}
+    .form-message{font-size:12px;color:#527451;margin-top:12px}
+
+    /* LOGIN */
+    .login-wrap{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      max-width:900px;
+      margin:70px auto;
+      box-shadow:0 15px 50px #38251d12;
+    }
+
+    .login-art{
+      background:var(--brown);
+      color:#fff;
+      padding:55px 35px;
+      display:flex;
+      flex-direction:column;
+      justify-content:center;
+    }
+
+    .login-art h2{font:500 45px/1.15 "Playfair Display",serif}
+    .login-wrap .form-card{padding:40px}
+    .login-wrap .form-card h2{font:28px "Playfair Display",serif}
+
+    /* FOOTER */
+    .footer{
+      background:#160b08;
+      color:#f4e5d5;
+      padding:55px 0 35px;
+    }
+
+    .footer-inner{
+      display:grid;
+      grid-template-columns:1.3fr 1fr 1fr 1.4fr;
+      gap:30px;
+    }
+
+    .footer-brand{color:#fff!important}
+    .footer p,.footer small{font-size:10px;color:#bca99a;line-height:1.8}
+    .footer strong{display:block;font-size:11px;margin-bottom:15px}
+    .footer a:not(.brand){display:block;font-size:11px;color:#d5c5b7;margin:9px 0}
+    .footer a:hover{color:#fff}
+
+    /* MINI CART */
+    .cart-backdrop{
+      position:fixed;
+      inset:0;
+      background:#1c100bb0;
+      z-index:1050;
+      opacity:0;
+      visibility:hidden;
+      transition:.25s;
+    }
+
+    .cart-backdrop.show{opacity:1;visibility:visible}
+
+    .cart-drawer{
+      position:fixed;
+      z-index:1051;
+      right:0;
+      top:0;
+      height:100vh;
+      width:min(420px,100%);
+      background:var(--paper);
+      padding:25px;
+      transform:translateX(100%);
+      transition:.3s;
+      display:flex;
+      flex-direction:column;
+    }
+
+    .cart-drawer.show{transform:translateX(0)}
+
+    .drawer-head{
+      display:flex;
+      justify-content:space-between;
+      border-bottom:1px solid var(--line);
+      padding-bottom:18px;
+    }
+
+    .drawer-head h3{font:25px "Playfair Display",serif;margin:0}
+    .close-btn{border:0;background:none;font-size:28px}
+    .drawer-items{overflow:auto;flex:1}
+
+    .drawer-item{
+      display:grid;
+      grid-template-columns:65px 1fr auto;
+      gap:12px;
+      padding:15px 0;
+      border-bottom:1px solid var(--line);
+      align-items:center;
+    }
+
+    .drawer-item img{width:65px;height:65px;object-fit:cover}
+    .drawer-item strong{font:15px "Playfair Display",serif}
+    .drawer-item small{display:block;color:var(--muted);font-size:10px;margin-top:5px}
+    .drawer-bottom{padding-top:18px}
+
+    /* NOTIFICATION */
+    .toast-message{
+      position:fixed;
+      bottom:25px;
+      left:50%;
+      transform:translate(-50%,20px);
+      background:#21120e;
+      border:1px solid var(--caramel);
+      border-radius:30px;
+      color:#fff;
+      padding:12px 20px;
+      font-size:12px;
+      opacity:0;
+      pointer-events:none;
+      transition:.25s;
+      z-index:1200;
+    }
+
+    .toast-message.show{opacity:1;transform:translate(-50%,0)}
+
+    /* TABLET */
+    @media(max-width:991px){
+      .hero-wrap{gap:25px}
+      .hero-image{height:390px}
+      .nav-actions{padding:12px 0}
+      .builder-layout,.checkout-layout,.cart-layout{grid-template-columns:1fr}
+      .box-summary,.order-card{position:static}
+      .footer-inner{grid-template-columns:1fr 1fr}
+    }
+
+    /* MOBILE */
+    @media(max-width:767px){
+      .hero-wrap{
+        grid-template-columns:1fr;
+        padding-top:40px;
+        gap:30px;
+      }
+
+      .hero-image{height:320px}
+      .hero-image img{box-shadow:9px 9px 0 #dfc7ad}
+      .floating-tag{left:10px}
+
+      .category-grid{grid-template-columns:repeat(2,1fr)}
+      .category-tile,.category-tile img{min-height:150px;height:150px}
+
+      .featured-inner,.story-layout,.contact-layout,.login-wrap{
+        grid-template-columns:1fr;
+        gap:25px;
+      }
+
+      .featured-inner img{height:240px}
+      .shop-toolbar{grid-template-columns:1fr 1fr}
+      .search-wrap{grid-column:1/-1}
+      .search-button{padding:10px 15px}
+      .builder-products{grid-template-columns:1fr}
+      .page-header h1{font-size:44px}
+      .section-heading h2{font-size:31px}
+      .checkout-steps{flex-wrap:wrap}
+      .checkout-steps span{width:45%}
+      .field-grid{grid-template-columns:1fr}
+      .field-grid label.full{grid-column:auto}
+
+      .cart-row{
+        grid-template-columns:65px 1fr auto;
+        gap:10px;
+      }
+
+      .cart-row img{width:65px;height:65px}
+      .cart-row .cart-actions{grid-column:2}
+      .cart-row .line-price{grid-column:3;grid-row:1}
+
+      .footer-inner{grid-template-columns:1fr 1fr}
+      .login-wrap{margin:35px 12px}
+      .login-art{padding:35px}
+      .login-wrap .form-card{padding:25px}
+      .offers-strip{align-items:flex-start;justify-content:flex-start}
+      .offers-strip strong{width:100%}
+    }
+  </style>
 </head>
 
 <body>
@@ -366,10 +1335,945 @@
   <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
 
   <!-- Existing JavaScript -->
-  <script src="sweet_tooth.js"></script>
+  <script>
+    // SWEET TOOTH - PRODUCT INFORMATION
+    const products = [
+      {id:1,name:"Midnight Chocolate Cake",category:"Cakes & pastries",price:699,rating:4.9,description:"Dark chocolate layers with silky ganache.",image:"https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=700&q=80"},
+      {id:2,name:"Classic Gulab Jamun",category:"Indian sweets",price:249,rating:4.8,description:"Soft khoya dumplings in fragrant syrup.",image:"https://images.unsplash.com/photo-1758910536889-43ce7b3199fd?auto=format&fit=crop&w=700&q=80"},
+      {id:3,name:"Hazelnut Truffle Box",category:"Chocolates & truffles",price:549,rating:4.9,description:"A rich selection of hazelnut truffles.",image:"https://images.unsplash.com/photo-1617669490110-0c9585fedc01?auto=format&fit=crop&w=700&q=80"},
+      {id:4,name:"Vanilla Dream Cupcakes",category:"Donuts & cupcakes",price:299,rating:4.7,description:"Fluffy vanilla cupcakes with smooth frosting.",image:"https://images.unsplash.com/photo-1486427944299-d1955d23e34d?auto=format&fit=crop&w=700&q=80"},
+      {id:5,name:"Fudgy Walnut Brownies",category:"Cookies & brownies",price:349,rating:4.8,description:"Deep cocoa brownies with toasted walnuts.",image:"https://images.unsplash.com/photo-1606313564200-e75d5e30476c?auto=format&fit=crop&w=700&q=80"},
+      {id:6,name:"Belgian Chocolate Scoop",category:"Ice creams & desserts",price:189,rating:4.6,description:"Creamy chocolate ice cream, one happy scoop.",image:"https://images.unsplash.com/photo-1563805042-7684c019e1cb?auto=format&fit=crop&w=700&q=80"},
+      {id:7,name:"Kaju Katli",category:"Indian sweets",price:399,rating:4.9,description:"A timeless cashew sweet with silver leaf.",image:"https://images.unsplash.com/photo-1695568181558-034b7d3e49eb?auto=format&fit=crop&w=700&q=80"},
+      {id:8,name:"Butter Cookie Tin",category:"Cookies & brownies",price:279,rating:4.5,description:"Crisp, buttery cookies made for tea time.",image:"https://images.unsplash.com/photo-1499636136210-6f4ee915583e?auto=format&fit=crop&w=700&q=80"},
+      {id:9,name:"Strawberry Celebration Cake",category:"Cakes & pastries",price:899,rating:4.8,description:"Soft sponge, fresh strawberry and cream.",image:"https://images.unsplash.com/photo-1551879400-111a9087cd86?auto=format&fit=crop&w=700&q=80"},
+      {id:10,name:"Assorted Sweet Hamper",category:"Gift boxes & assorted hampers",price:1199,rating:5.0,description:"A thoughtful mix of our most-loved treats.",image:"https://images.unsplash.com/photo-1782033032439-a2c656ca2f59?auto=format&fit=crop&w=700&q=80"},
+      {id:11,name:"Caramel Glazed Donuts",category:"Donuts & cupcakes",price:329,rating:4.7,description:"Soft donuts finished with buttery caramel.",image:"https://images.unsplash.com/photo-1695568180070-8b5acead5cf4?auto=format&fit=crop&w=700&q=80"},
+      {id:12,name:"Chocolate Mousse Cup",category:"Ice creams & desserts",price:259,rating:4.8,description:"Light, airy mousse with chocolate shavings.",image:"https://images.unsplash.com/photo-1673551494277-92204546b504?auto=format&fit=crop&w=700&q=80"},
+      {id:13,name:"Red Velvet Slice",category:"Cakes & pastries",price:329,rating:4.8,description:"Velvety cocoa sponge with cream cheese frosting.",image:"https://images.unsplash.com/photo-1582716401301-b2407dc7563d?auto=format&fit=crop&w=700&q=80"},
+      {id:14,name:"Pistachio Kunafa Cup",category:"Ice creams & desserts",price:379,rating:4.9,description:"Crispy kunafa, pistachio cream and a little crunch.",image:"https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=700&q=80"},
+      {id:15,name:"Sea Salt Caramel Fudge",category:"Chocolates & truffles",price:299,rating:4.7,description:"Soft chocolate fudge with a caramel finish.",image:"https://images.unsplash.com/photo-1617669490110-0c9585fedc01?auto=format&fit=crop&w=700&q=80"},
+      {id:16,name:"Rasmalai Cheesecake",category:"Cakes & pastries",price:449,rating:4.9,description:"A creamy cheesecake inspired by classic rasmalai.",image:"https://images.unsplash.com/photo-1754908886530-2bf8025e860f?auto=format&fit=crop&w=700&q=80"},
+      {id:17,name:"Double Chocolate Cookies",category:"Cookies & brownies",price:229,rating:4.6,description:"Crisp edges, soft centres and plenty of chocolate.",image:"https://images.unsplash.com/photo-1499636136210-6f4ee915583e?auto=format&fit=crop&w=700&q=80"},
+      {id:18,name:"Mini Donut Party Box",category:"Donuts & cupcakes",price:499,rating:4.8,description:"A colourful mix of mini glazed donuts.",image:"https://images.unsplash.com/photo-1695568180070-8b5acead5cf4?auto=format&fit=crop&w=700&q=80"},
+      {id:19,name:"Kesar Peda Box",category:"Indian sweets",price:349,rating:4.7,description:"Traditional milk peda with saffron notes.",image:"https://images.unsplash.com/photo-1758910536889-43ce7b3199fd?auto=format&fit=crop&w=700&q=80"},
+      {id:20,name:"Berry Bliss Dessert Jar",category:"Ice creams & desserts",price:289,rating:4.7,description:"Layers of berry compote, cream and cake crumbs.",image:"https://images.unsplash.com/photo-1765188988267-7018a757f1f3?auto=format&fit=crop&w=700&q=80"},
+      {id:21,name:"Celebration Chocolate Hamper",category:"Gift boxes & assorted hampers",price:1499,rating:5.0,description:"A gift-ready selection for someone special.",image:"https://images.unsplash.com/photo-1782033032439-a2c656ca2f59?auto=format&fit=crop&w=700&q=80"}
+    ];
+
+    const categories = [
+      "Cakes & pastries",
+      "Indian sweets",
+      "Chocolates & truffles",
+      "Donuts & cupcakes",
+      "Cookies & brownies",
+      "Ice creams & desserts",
+      "Gift boxes & assorted hampers"
+    ];
+
+    const boxSizes = {
+      6:{name:"Small",price:499},
+      12:{name:"Medium",price:899},
+      24:{name:"Large",price:1599}
+    };
+
+    // SAVED DATA AND VARIABLES
+    function readSavedList(key){
+      try{
+        const saved = JSON.parse(localStorage.getItem(key) || "[]");
+        return Array.isArray(saved) ? saved : [];
+      }catch(error){
+        return [];
+      }
+    }
+
+    let cart = readSavedList("sweetToothCart");
+    let wishlist = readSavedList("sweetToothWishlist");
+    let recentlyViewed = readSavedList("sweetToothRecent");
+
+    let selectedSize = 6;
+    let boxChoices = {};
+    let checkoutStep = 1;
+    let checkoutData = {};
+    let appliedDiscount = 0;
+
+    const byId = id => document.getElementById(id);
+    const money = amount => "₹" + amount.toLocaleString("en-IN");
+
+    function hasOrderedBefore(){
+      return localStorage.getItem("sweetToothHasOrdered") === "yes";
+    }
+
+    function saveData(){
+      localStorage.setItem("sweetToothCart",JSON.stringify(cart));
+      localStorage.setItem("sweetToothWishlist",JSON.stringify(wishlist));
+      localStorage.setItem("sweetToothRecent",JSON.stringify(recentlyViewed));
+      updateCounts();
+    }
+
+    // NAVIGATION
+    function showPage(page){
+      const target = byId(page + "Page");
+      if(!target)return;
+
+      closeDrawer();
+
+      document.querySelectorAll(".page").forEach(section => section.classList.remove("active"));
+      target.classList.add("active");
+
+      if(page === "home")renderFeatured();
+      if(page === "shop")renderShop();
+      if(page === "wishlist")renderWishlist();
+      if(page === "cart")renderCartPage();
+      if(page === "build")renderBuilder();
+      if(page === "checkout")startCheckout();
+
+      window.scrollTo({top:0,behavior:"auto"});
+
+      const nav = byId("mainNav");
+      if(nav && nav.classList.contains("show") && window.bootstrap){
+        window.bootstrap.Collapse.getOrCreateInstance(nav).hide();
+      }
+    }
+
+    document.addEventListener("click",event => {
+      const button = event.target.closest("[data-page]");
+
+      if(button){
+        event.preventDefault();
+        showPage(button.dataset.page);
+      }
+    });
+
+    function updateCounts(){
+      byId("cartCount").textContent = cart.reduce((sum,item) => sum + item.qty,0);
+      byId("wishCount").textContent = wishlist.length;
+    }
+
+    function showToast(message){
+      const toast = byId("toastMessage");
+      toast.textContent = message;
+      toast.classList.add("show");
+      setTimeout(() => toast.classList.remove("show"),1900);
+    }
+
+    // PRODUCT DISPLAY
+    function fallbackImage(label="Sweet Tooth"){
+      const text = String(label).replace(/[<>&"']/g,"").slice(0,28);
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="700" height="520">
+        <rect width="100%" height="100%" fill="#3b2118"/>
+        <text x="50%" y="50%" text-anchor="middle" fill="#fff0df" font-size="30">${text}</text>
+      </svg>`;
+
+      return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
+    }
+
+    function productCard(product){
+      const wished = wishlist.includes(product.id);
+
+      return `
+        <div class="col-6 col-lg-3">
+          <article class="product-card">
+            <div class="product-image-wrap">
+              <img src="${product.image}" alt="${product.name}" loading="lazy"
+                   onerror="this.onerror=null;this.src=fallbackImage('${product.category}')">
+              <button class="wish-btn" onclick="toggleWishlist(${product.id})">
+                ${wished ? "♥" : "♡"}
+              </button>
+            </div>
+
+            <div class="product-info">
+              <span class="product-category">${product.category}</span>
+              <h3>${product.name}</h3>
+              <p class="product-description">${product.description}</p>
+              <div class="rating">★ ${product.rating.toFixed(1)} · Customer favourite</div>
+
+              <div class="product-bottom">
+                <span class="product-price">${money(product.price)}</span>
+                <button class="add-btn" onclick="addToCart(${product.id})">Add to bag +</button>
+              </div>
+            </div>
+          </article>
+        </div>`;
+    }
+
+    function renderProducts(targetId,list){
+      byId(targetId).innerHTML = list.length
+        ? list.map(productCard).join("")
+        : `<div class="col-12"><div class="empty-state">
+            <h3>Nothing sweet found just yet.</h3>
+            <p class="muted">Try changing your search or filters.</p>
+           </div></div>`;
+    }
+
+    function renderCategories(){
+      byId("categoryGrid").innerHTML = categories.map((category,index) => `
+        <button class="category-tile" onclick="filterCategory('${category}')">
+          <img src="${products.find(p => p.category === category).image}"
+               alt="${category}" loading="lazy">
+          <span>${category}</span>
+        </button>
+      `).join("");
+    }
+
+    function filterCategory(category){
+      showPage("shop");
+      byId("categoryFilter").value = category;
+      renderShop();
+    }
+
+    function renderFeatured(){
+      renderProducts("featuredProducts",products.slice(0,8));
+    }
+
+    function renderShop(){
+      const search = byId("searchInput").value.toLowerCase();
+      const category = byId("categoryFilter").value;
+      const sort = byId("sortFilter").value;
+      const maxPrice = byId("priceFilter").value;
+
+      let list = products.filter(product =>
+        (product.name.toLowerCase().includes(search) ||
+         product.category.toLowerCase().includes(search)) &&
+        (category === "All" || product.category === category) &&
+        (maxPrice === "all" || product.price < Number(maxPrice))
+      );
+
+      if(sort === "low")list.sort((a,b) => a.price-b.price);
+      if(sort === "high")list.sort((a,b) => b.price-a.price);
+      if(sort === "rating")list.sort((a,b) => b.rating-a.rating);
+
+      byId("resultsLine").textContent = `Showing ${list.length} sweet treats`;
+      renderProducts("shopProducts",list);
+    }
+
+    // CART FUNCTIONS
+    function addToCart(id,extra={}){
+      const product = products.find(p => p.id === id);
+      if(!product)return;
+
+      recentlyViewed = [id,...recentlyViewed.filter(item => item !== id)].slice(0,6);
+
+      const key = extra.key || String(id);
+      const existing = cart.find(item => item.key === key);
+
+      if(existing){
+        existing.qty++;
+      }else{
+        cart.push({
+          key,
+          id,
+          name:extra.name || product.name,
+          price:extra.price || product.price,
+          image:extra.image || product.image,
+          qty:1,
+          details:extra.details || ""
+        });
+      }
+
+      saveData();
+      renderDrawer();
+      showToast("Added to your bag!");
+    }
+
+    function changeQty(key,change){
+      const item = cart.find(p => p.key === key);
+      if(!item)return;
+
+      item.qty += change;
+
+      if(item.qty <= 0){
+        cart = cart.filter(p => p.key !== key);
+      }
+
+      saveData();
+      renderDrawer();
+      renderCartPage();
+    }
+
+    function removeItem(key){
+      cart = cart.filter(item => item.key !== key);
+      saveData();
+      renderDrawer();
+      renderCartPage();
+    }
+
+    function cartSubtotal(){
+      return cart.reduce((sum,item) => sum + item.price * item.qty,0);
+    }
+
+    function renderDrawer(){
+      byId("drawerItems").innerHTML = cart.length
+        ? cart.map(item => `
+          <div class="drawer-item">
+            <img src="${item.image}" alt="${item.name}">
+            <div>
+              <strong>${item.name}</strong>
+              <small>${item.qty} × ${money(item.price)}</small>
+              <small>
+                <button class="text-link" onclick="changeQty('${item.key}',-1)">−</button>
+                <button class="text-link" onclick="changeQty('${item.key}',1)">+</button>
+              </small>
+            </div>
+            <b>${money(item.price * item.qty)}</b>
+          </div>
+        `).join("")
+        : `<div class="empty-state mt-4">
+            <h3>Your bag is taking a nap.</h3>
+            <p class="muted">Add a little sweetness to wake it up.</p>
+            <button class="btn btn-chocolate" data-page="shop">Explore sweets</button>
+           </div>`;
+
+      byId("drawerTotal").textContent = money(cartSubtotal());
+    }
+
+    function openDrawer(){
+      renderDrawer();
+      byId("cartDrawer").classList.add("show");
+      byId("cartBackdrop").classList.add("show");
+    }
+
+    function closeDrawer(){
+      byId("cartDrawer").classList.remove("show");
+      byId("cartBackdrop").classList.remove("show");
+    }
+
+    function renderCartPage(){
+      const area = byId("cartPageContent");
+
+      if(!cart.length){
+        area.innerHTML = `<div class="empty-state">
+          <h3>Your bag is waiting for something sweet.</h3>
+          <p class="muted">Browse the collection and find your favourites.</p>
+          <button class="btn btn-chocolate" data-page="shop">Shop sweets</button>
+        </div>`;
+        return;
+      }
+
+      area.innerHTML = `
+        <div class="cart-layout">
+          <div>
+            ${cart.map(item => `
+              <div class="cart-row">
+                <img src="${item.image}" alt="${item.name}">
+                <div>
+                  <h4>${item.name}</h4>
+                  <p>${item.details || "Sweet Tooth favourite"}</p>
+                  <div class="cart-actions">
+                    <button onclick="changeQty('${item.key}',-1)">−</button>
+                    <span>${item.qty}</span>
+                    <button onclick="changeQty('${item.key}',1)">+</button>
+                    <button class="remove-btn" onclick="removeItem('${item.key}')">Remove</button>
+                  </div>
+                </div>
+                <span class="line-price">${money(item.price * item.qty)}</span>
+              </div>
+            `).join("")}
+          </div>
+
+          <aside class="cart-total-card">
+            <h3 class="subheading">Order summary</h3>
+            <div class="summary-total">
+              <span>Subtotal</span><strong>${money(cartSubtotal())}</strong>
+            </div>
+            <p class="muted mt-3">Delivery charges are calculated during checkout.</p>
+            <button class="btn btn-chocolate w-100 mt-3" onclick="showPage('checkout')">
+              Proceed to checkout
+            </button>
+            <button class="text-link w-100 mt-3" data-page="shop">Continue shopping</button>
+          </aside>
+        </div>`;
+    }
+
+    // WISHLIST
+    function toggleWishlist(id){
+      if(wishlist.includes(id)){
+        wishlist = wishlist.filter(item => item !== id);
+      }else{
+        wishlist.push(id);
+      }
+
+      saveData();
+      renderShop();
+      renderFeatured();
+      renderWishlist();
+
+      showToast(wishlist.includes(id) ? "Saved to wishlist" : "Removed from wishlist");
+    }
+
+    function renderWishlist(){
+      const list = products.filter(product => wishlist.includes(product.id));
+      renderProducts("wishlistProducts",list);
+    }
+
+    // CUSTOM BOX BUILDER
+    function renderBuilder(){
+      const sweets = products.filter(p => p.category !== "Gift boxes & assorted hampers");
+
+      byId("builderProducts").innerHTML = sweets.map(product => `
+        <div class="builder-item">
+          <img src="${product.image}" alt="${product.name}">
+          <div>
+            <strong>${product.name}</strong>
+            <small>${money(product.price)} per piece</small>
+          </div>
+          <div class="qty-controls">
+            <button onclick="changeBoxChoice(${product.id},-1)">−</button>
+            <span>${boxChoices[product.id] || 0}</span>
+            <button onclick="changeBoxChoice(${product.id},1)">+</button>
+          </div>
+        </div>
+      `).join("");
+
+      updateBoxSummary();
+    }
+
+    function changeBoxChoice(id,change){
+      const current = boxChoices[id] || 0;
+      const total = Object.values(boxChoices).reduce((sum,n) => sum+n,0);
+
+      if(change > 0 && total >= selectedSize){
+        showToast("Your box is full!");
+        return;
+      }
+
+      boxChoices[id] = Math.max(0,current+change);
+      renderBuilder();
+    }
+
+    function updateBoxSummary(){
+      const total = Object.values(boxChoices).reduce((sum,n) => sum+n,0);
+      const size = boxSizes[selectedSize];
+
+      byId("boxName").textContent = size.name + " sweet box";
+      byId("boxCount").textContent = `${total} of ${selectedSize} pieces selected`;
+      byId("boxPrice").textContent = money(size.price);
+      byId("boxProgress").style.width = (total/selectedSize*100) + "%";
+
+      const chosen = Object.entries(boxChoices)
+        .filter(([id,qty]) => qty > 0)
+        .map(([id,qty]) => `${products.find(p => p.id === Number(id)).name} × ${qty}`);
+
+      byId("boxSelection").textContent = chosen.length
+        ? chosen.join(" · ")
+        : "Your chosen sweets will appear here.";
+
+      byId("addBox").disabled = total !== selectedSize;
+    }
+
+    function addCustomBox(){
+      const size = boxSizes[selectedSize];
+
+      const choices = Object.entries(boxChoices)
+        .filter(([id,qty]) => qty > 0)
+        .map(([id,qty]) => `${products.find(p => p.id === Number(id)).name} × ${qty}`)
+        .join(", ");
+
+      cart.push({
+        key:"box-" + Date.now(),
+        id:0,
+        name:size.name + " Custom Sweet Box",
+        price:size.price,
+        image:products[9].image,
+        qty:1,
+        details:choices
+      });
+
+      saveData();
+      renderDrawer();
+      showToast("Your custom box is in the bag!");
+
+      boxChoices = {};
+      renderBuilder();
+    }
+
+    // DISCOUNTS AND CHECKOUT
+    function localDateOffset(days=0){
+      const date = new Date();
+      date.setDate(date.getDate()+days);
+
+      const year = date.getFullYear();
+      const month = String(date.getMonth()+1).padStart(2,"0");
+      const day = String(date.getDate()).padStart(2,"0");
+
+      return `${year}-${month}-${day}`;
+    }
+
+    function calculateOffer(){
+      const subtotal = cartSubtotal();
+
+      if(subtotal > 1999)return {rate:.20,label:"SWEET20 · 20% off orders above ₹1,999"};
+      if(subtotal > 999)return {rate:.15,label:"SWEET15 · 15% off orders above ₹999"};
+      if(!hasOrderedBefore())return {rate:.10,label:"WELCOME10 · first-order 10% off"};
+
+      return {rate:0,label:"Add ₹999 to unlock 15% off"};
+    }
+
+    function refreshDiscount(){
+      const offer = calculateOffer();
+      appliedDiscount = Math.round(cartSubtotal() * offer.rate);
+      return offer;
+    }
+
+    function startCheckout(){
+      if(!cart.length){
+        showToast("Your bag is empty!");
+        showPage("shop");
+        return;
+      }
+
+      checkoutStep = 1;
+      checkoutData = {};
+      renderCheckout();
+    }
+
+    function renderCheckout(){
+      const steps = ["Your details","Fulfilment","Payment","Review"];
+
+      byId("checkoutSteps").innerHTML = steps.map((step,index) =>
+        `<span class="${checkoutStep === index+1 ? "current" : ""}">
+          ${index+1}. ${step}
+        </span>`
+      ).join("");
+
+      const offer = refreshDiscount();
+      const delivery = checkoutData.method === "pickup" ? 0 : (cartSubtotal() > 999 ? 0 : 60);
+
+      byId("checkoutSummary").innerHTML = cart.map(item =>
+        `<div class="order-line">
+          <span>${item.name} × ${item.qty}</span>
+          <b>${money(item.price * item.qty)}</b>
+        </div>`
+      ).join("") + `
+        <div class="automatic-offer">
+          <strong>✦ ${offer.label}</strong>
+          <small>${appliedDiscount ? "Your best available offer has been applied automatically." : "Add more treats to unlock an offer."}</small>
+        </div>
+        <div class="order-line"><span>Subtotal</span><b>${money(cartSubtotal())}</b></div>
+        <div class="order-line"><span>Offer savings</span><b>−${money(appliedDiscount)}</b></div>
+        <div class="order-line"><span>Delivery</span><b>${money(delivery)}</b></div>
+        <div class="summary-total mt-3">
+          <span>Total to pay</span>
+          <strong>${money(cartSubtotal()-appliedDiscount+delivery)}</strong>
+        </div>`;
+
+      const area = byId("checkoutFormArea");
+
+      // STEP 1: CUSTOMER DETAILS
+      if(checkoutStep === 1){
+        area.innerHTML = `
+          <h3>1. Your details</h3>
+          <form id="stepForm">
+            <div class="field-grid">
+              <label>Full name
+                <input class="form-control" name="name" required value="${checkoutData.name || ""}">
+              </label>
+              <label>Email address
+                <input class="form-control" name="email" type="email" required value="${checkoutData.email || ""}">
+              </label>
+              <label class="full">Mobile number
+                <input class="form-control" name="phone" type="tel" pattern="[0-9]{10}" maxlength="10" required placeholder="10-digit mobile number" value="${checkoutData.phone || ""}">
+              </label>
+            </div>
+            <div class="checkout-buttons">
+              <span></span>
+              <button class="btn btn-chocolate">Continue</button>
+            </div>
+          </form>`;
+      }
+
+      // STEP 2: DELIVERY OR PICKUP
+      if(checkoutStep === 2){
+        area.innerHTML = `
+          <h3>2. Delivery or pickup</h3>
+          <form id="stepForm">
+            <label class="choice-card">
+              <input type="radio" name="method" value="delivery" ${checkoutData.method !== "pickup" ? "checked" : ""}>
+              Home delivery
+            </label>
+
+            <label class="choice-card">
+              <input type="radio" name="method" value="pickup" ${checkoutData.method === "pickup" ? "checked" : ""}>
+              Store pickup
+            </label>
+
+            <div class="field-grid">
+              <label class="full address-only">House / street address
+                <input class="form-control" name="address" value="${checkoutData.address || ""}" placeholder="Flat, street, area">
+              </label>
+              <label class="address-only">City
+                <input class="form-control" name="city" value="${checkoutData.city || "Bengaluru"}">
+              </label>
+              <label class="address-only">PIN code
+                <input class="form-control" name="pin" pattern="[0-9]{6}" maxlength="6" value="${checkoutData.pin || ""}">
+              </label>
+              <label>Preferred date
+                <input class="form-control" type="date" name="date" min="${localDateOffset()}" value="${checkoutData.date || localDateOffset(1)}" required>
+              </label>
+              <label>Delivery instructions
+                <input class="form-control" name="instructions" value="${checkoutData.instructions || ""}" placeholder="Optional">
+              </label>
+            </div>
+
+            <div class="checkout-buttons">
+              <button type="button" class="btn btn-outline-chocolate" onclick="checkoutStep=1;renderCheckout()">Back</button>
+              <button class="btn btn-chocolate">Continue</button>
+            </div>
+          </form>`;
+      }
+
+      // STEP 3: PAYMENT
+      if(checkoutStep === 3){
+        area.innerHTML = `
+          <h3>3. Choose payment method</h3>
+          <form id="stepForm">
+            <label class="choice-card"><input type="radio" name="payment" value="UPI" required ${checkoutData.payment === "UPI" ? "checked" : ""}> UPI</label>
+            <label class="choice-card"><input type="radio" name="payment" value="Credit / Debit card" ${checkoutData.payment === "Credit / Debit card" ? "checked" : ""}> Credit / Debit card</label>
+            <label class="choice-card"><input type="radio" name="payment" value="Net banking" ${checkoutData.payment === "Net banking" ? "checked" : ""}> Net banking</label>
+            <label class="choice-card"><input type="radio" name="payment" value="Cash on Delivery" ${checkoutData.payment === "Cash on Delivery" ? "checked" : ""}> Cash on Delivery</label>
+
+            <p class="muted">Demo only: no real payment details are collected and no money is charged.</p>
+
+            <div class="checkout-buttons">
+              <button type="button" class="btn btn-outline-chocolate" onclick="checkoutStep=2;renderCheckout()">Back</button>
+              <button class="btn btn-chocolate">Review order</button>
+            </div>
+          </form>`;
+      }
+
+      // STEP 4: ORDER REVIEW
+      if(checkoutStep === 4){
+        area.innerHTML = `
+          <h3>4. Review your order</h3>
+          <p class="muted">Please check your information before placing this demo order.</p>
+
+          <div class="order-line"><span>Customer</span><b>${checkoutData.name}</b></div>
+          <div class="order-line"><span>Email</span><b>${checkoutData.email}</b></div>
+          <div class="order-line"><span>Phone</span><b>${checkoutData.phone}</b></div>
+          <div class="order-line"><span>Fulfilment</span><b>${checkoutData.method === "pickup" ? "Store pickup" : "Home delivery"}</b></div>
+          <div class="order-line"><span>Payment</span><b>${checkoutData.payment}</b></div>
+          <div class="order-line"><span>Address / city</span><b>${checkoutData.method === "pickup" ? "Store pickup" : (checkoutData.address || "—") + ", " + (checkoutData.city || "")}</b></div>
+
+          <div class="checkout-buttons">
+            <button class="btn btn-outline-chocolate" onclick="checkoutStep=3;renderCheckout()">Back</button>
+            <button class="btn btn-chocolate" onclick="placeOrder()">Place demo order</button>
+          </div>`;
+      }
+
+      // CONNECT THE FORM TO ITS SUBMIT FUNCTION
+      const form = byId("stepForm");
+      if(form)form.addEventListener("submit",handleCheckoutSubmit);
+
+      // UPDATE ADDRESS FIELDS WHEN DELIVERY METHOD CHANGES
+      document.querySelectorAll('input[name="method"]').forEach(option => {
+        option.addEventListener("change",() => {
+          checkoutData.method = option.value;
+
+          document.querySelectorAll(".address-only").forEach(field => {
+            field.style.display = option.value === "pickup" ? "none" : "block";
+          });
+
+          renderCheckoutSummaryOnly();
+        });
+      });
+
+      if(checkoutStep === 2 && checkoutData.method === "pickup"){
+        document.querySelectorAll(".address-only").forEach(field => field.style.display = "none");
+      }
+    }
+
+    function renderCheckoutSummaryOnly(){
+      const summary = byId("checkoutSummary");
+      const offer = refreshDiscount();
+      const delivery = checkoutData.method === "pickup" ? 0 : (cartSubtotal() > 999 ? 0 : 60);
+
+      const offerText = summary.querySelector(".automatic-offer strong");
+      if(offerText)offerText.textContent = "✦ " + offer.label;
+
+      const lines = summary.querySelectorAll(".order-line");
+
+      if(lines.length >= 3){
+        lines[lines.length-2].querySelector("b").textContent = "−" + money(appliedDiscount);
+        lines[lines.length-1].querySelector("b").textContent = money(delivery);
+      }
+
+      summary.querySelector(".summary-total strong").textContent =
+        money(cartSubtotal()-appliedDiscount+delivery);
+    }
+
+    function handleCheckoutSubmit(event){
+      event.preventDefault();
+
+      const data = Object.fromEntries(new FormData(event.target).entries());
+      checkoutData = {...checkoutData,...data};
+
+      if(checkoutStep === 2 && checkoutData.method === "delivery"){
+        if(!checkoutData.address || !checkoutData.city || !/^\d{6}$/.test(checkoutData.pin || "")){
+          showToast("Please enter your address, city and a valid 6-digit PIN code.");
+          return;
+        }
+      }
+
+      if(checkoutStep === 2 && checkoutData.date < localDateOffset()){
+        showToast("Please choose today or a future date.");
+        return;
+      }
+
+      checkoutStep++;
+      renderCheckout();
+    }
+
+    function placeOrder(){
+      refreshDiscount();
+
+      const delivery = checkoutData.method === "pickup" ? 0 : (cartSubtotal() > 999 ? 0 : 60);
+      const total = cartSubtotal()-appliedDiscount+delivery;
+      const orderId = "ST" + Math.floor(100000 + Math.random()*900000);
+
+      byId("confirmationDetails").innerHTML = `
+        <strong>Order number:</strong> ${orderId}<br>
+        <strong>Name:</strong> ${checkoutData.name}<br>
+        <strong>Items:</strong> ${cart.reduce((sum,item) => sum+item.qty,0)}<br>
+        <strong>Fulfilment:</strong> ${checkoutData.method === "pickup" ? "Store pickup" : "Home delivery"}<br>
+        <strong>Payment method:</strong> ${checkoutData.payment}<br>
+        <strong>Order total:</strong> ${money(total)}<br>
+        <small>This is a simulated order for a student project. No payment was processed.</small>
+      `;
+
+      localStorage.setItem("sweetToothHasOrdered","yes");
+
+      cart = [];
+      saveData();
+      renderDrawer();
+      showPage("confirmation");
+    }
+
+    // WEBSITE SETUP
+    function setup(){
+      // Add all categories to the category filter
+      categories.forEach(category => {
+        byId("categoryFilter").insertAdjacentHTML(
+          "beforeend",
+          `<option value="${category}">${category}</option>`
+        );
+      });
+
+      renderCategories();
+      renderFeatured();
+      renderBuilder();
+      renderDrawer();
+      updateCounts();
+
+      // Search
+      byId("searchInput").addEventListener("input",renderShop);
+      byId("searchInput").addEventListener("keydown",event => {
+        if(event.key === "Enter"){
+          event.preventDefault();
+          renderShop();
+        }
+      });
+      byId("searchButton").addEventListener("click",renderShop);
+
+      // Filters and sorting
+      ["categoryFilter","sortFilter","priceFilter"].forEach(id => {
+        byId(id).addEventListener("change",renderShop);
+      });
+
+      // Select a custom box size
+      document.querySelectorAll(".size-option").forEach(button => {
+        button.addEventListener("click",() => {
+          document.querySelectorAll(".size-option").forEach(item => item.classList.remove("selected"));
+          button.classList.add("selected");
+
+          selectedSize = Number(button.dataset.size);
+          boxChoices = {};
+          renderBuilder();
+        });
+      });
+
+      byId("addBox").addEventListener("click",addCustomBox);
+
+      // Mini cart buttons
+      byId("openCart").addEventListener("click",openDrawer);
+      byId("closeCart").addEventListener("click",closeDrawer);
+      byId("cartBackdrop").addEventListener("click",closeDrawer);
+
+      byId("drawerCheckout").addEventListener("click",() => {
+        closeDrawer();
+        showPage("checkout");
+      });
+
+      // Contact form
+      byId("contactForm").addEventListener("submit",event => {
+        event.preventDefault();
+        byId("contactMessage").textContent = "Thanks! Your demo message has been recorded on this page.";
+        event.target.reset();
+      });
+
+      // Login form
+      byId("loginForm").addEventListener("submit",event => {
+        event.preventDefault();
+        byId("loginMessage").textContent =
+          "Welcome, " + byId("loginName").value + "! This is a demo sign-in; no account was created.";
+      });
+    }
+
+    setup();
+  </script>
 
   <!-- React JavaScript -->
-  <script src="react-shop.js"></script>
+  <script>
+    function SweetToothOrderSummary() {
+      const [cart, setCart] = React.useState([]);
+
+      // Read the existing cart from localStorage
+      function updateCart() {
+        try {
+          const savedCart = localStorage.getItem("sweetToothCart");
+          const parsedCart = savedCart ? JSON.parse(savedCart) : [];
+
+          setCart(Array.isArray(parsedCart) ? parsedCart : []);
+        } catch (error) {
+          console.error("Could not read cart:", error);
+          setCart([]);
+        }
+      }
+
+      // Update when the component loads and when the existing cart changes
+      React.useEffect(() => {
+        updateCart();
+
+        const elementsToWatch = [
+          document.getElementById("cartCount"),
+          document.getElementById("drawerItems"),
+          document.getElementById("drawerTotal"),
+          document.getElementById("cartPageContent")
+        ].filter(Boolean);
+
+        const observer = new MutationObserver(() => {
+          updateCart();
+        });
+
+        elementsToWatch.forEach(element => {
+          observer.observe(element, {
+            childList: true,
+            subtree: true,
+            characterData: true
+          });
+        });
+
+        return () => observer.disconnect();
+      }, []);
+
+      // Calculate total items and price
+      const totalItems = cart.reduce(
+        (sum, item) => sum + Number(item.qty || 0),
+        0
+      );
+
+      const subtotal = cart.reduce(
+        (sum, item) =>
+          sum + Number(item.price || 0) * Number(item.qty || 0),
+        0
+      );
+
+      const formatPrice = (amount) =>
+        "₹" + amount.toLocaleString("en-IN");
+
+      return React.createElement(
+        "div",
+        {
+          style: {
+            margin: "12px 0",
+            padding: "14px",
+            background: "#38251c",
+            border: "1px solid #8b6042",
+            borderRadius: "10px",
+            color: "#f5e6d3",
+            fontFamily: "inherit"
+          }
+        },
+
+        React.createElement(
+          "h4",
+          {
+            style: {
+              margin: "0 0 12px",
+              fontSize: "16px",
+              color: "#e5b987"
+            }
+          },
+          "Your Order Summary"
+        ),
+
+        React.createElement(
+          "div",
+          {
+            style: {
+              display: "flex",
+              justifyContent: "space-between",
+              marginBottom: "9px",
+              fontSize: "14px"
+            }
+          },
+          React.createElement("span", null, "Total items"),
+          React.createElement("strong", null, totalItems)
+        ),
+
+        React.createElement(
+          "div",
+          {
+            style: {
+              display: "flex",
+              justifyContent: "space-between",
+              fontSize: "14px"
+            }
+          },
+          React.createElement("span", null, "Order subtotal"),
+          React.createElement(
+            "strong",
+            { style: { color: "#e5b987" } },
+            formatPrice(subtotal)
+          )
+        ),
+
+        React.createElement(
+          "p",
+          {
+            style: {
+              margin: "12px 0 0",
+              fontSize: "12px",
+              color: "#c9aa91"
+            }
+          },
+          totalItems === 0
+            ? "Your cart is currently empty. Add some sweets to get started!"
+            : "Your cart is updated. You can proceed to checkout."
+        )
+      );
+    }
+
+    // Place the React component above the existing checkout button
+    const checkoutButton = document.getElementById("drawerCheckout");
+
+    if (checkoutButton) {
+      const reactContainer = document.createElement("div");
+      reactContainer.id = "react-order-summary";
+
+      checkoutButton.parentNode.insertBefore(
+        reactContainer,
+        checkoutButton
+      );
+
+      const reactRoot = ReactDOM.createRoot(reactContainer);
+
+      reactRoot.render(
+        React.createElement(SweetToothOrderSummary)
+      );
+    } else {
+      console.error("Checkout button was not found.");
+    }
+  </script>
 
 </body>
 </html>
